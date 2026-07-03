@@ -1,0 +1,18 @@
+# Dependências
+backend/src/vendor/
+frontend/.dart_tool/
+frontend/build/
+frontend/.packages
+frontend/pubspec.lock
+
+# Ambiente e segredos
+backend/src/.env
+backend/storage/certs/*.pfx
+backend/storage/certs/*.p12
+
+# Artefatos gerados
+backend/src/storage/app/danfe/
+backend/src/storage/logs/*.log
+
+# Sistema
+.DS_Store

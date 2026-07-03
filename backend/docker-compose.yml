@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: ./docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: emissos-nfe-app
+    container_name: emissos-nfe-app
+    working_dir: /var/www/html
+    volumes:
+      - ./src:/var/www/html
+      # certificados A1 (.pfx) ficam fora do código, montados em runtime
+      - ./storage/certs:/var/www/html/storage/app/certs
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-emissos}
+      DB_USERNAME: ${DB_USERNAME:-emissos}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - emissos
+
+  db:
+    image: mysql:8.0
+    container_name: emissos-nfe-db
+    command: --default-authentication-plugin=caching_sha2_password
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-emissos}
+      MYSQL_USER: ${DB_USERNAME:-emissos}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - emissos
+
+volumes:
+  dbdata:
+
+networks:
+  emissos:
+    driver: bridge

@@ -1,0 +1,9 @@
+Coloque aqui o certificado digital A1 (.pfx / e-CNPJ ICP-Brasil).
+
+1. Copie o arquivo para esta pasta, ex.: backend/storage/certs/empresa.pfx
+2. No backend/src/.env configure:
+     NFE_CERT_PATH=certs/empresa.pfx
+     NFE_CERT_PASSWORD=suaSenhaDoPfx
+3. Este diretório é montado no container em storage/app/certs.
+
+NUNCA versione o .pfx nem a senha no git.
