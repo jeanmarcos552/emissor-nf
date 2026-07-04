@@ -5,7 +5,7 @@ webservices da SEFAZ** (sem intermediador pago), seguindo o [plano](docs.md).
 Multi-tenant: cada conta gerencia **quantos CNPJs quiser** e emite por cada um.
 
 Backend em **Laravel 12 / PHP 8.3** (Docker) com **[sped-nfe](https://github.com/nfephp-org/sped-nfe)**
-(XML 4.00, assinatura XML-DSig, mTLS). Frontend em **Flutter**.
+(XML 4.00, assinatura XML-DSig, mTLS). O app **Flutter** vive em repositório separado.
 
 **Fluxo:** criar conta → login → buscar CNPJ → cadastrar empresa → upload do
 certificado A1 → emitir nota.
@@ -13,8 +13,7 @@ certificado A1 → emitir nota.
 ```
 emissos/
 ├── docs.md            # plano regulatório/técnico
-├── backend/           # API Laravel + sped-nfe (Docker)
-└── frontend/          # app Flutter (scaffold)
+└── backend/           # API Laravel + sped-nfe (Docker)
 ```
 
 ---
@@ -105,16 +104,9 @@ curl -s -X POST $B/empresas/1/nfe/1/emitir -H "Authorization: Bearer $TOKEN"
 
 ## 2. Frontend (Flutter)
 
-Scaffold em `frontend/` com o fluxo completo: **login/registro → lista de empresas
-→ adicionar CNPJ (busca automática) → upload de certificado → status/notas**.
-O SDK do Flutter **ainda não foi instalado** neste ambiente.
-
-```bash
-cd frontend
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://localhost:8080/api
-# emulador Android: use http://10.0.2.2:8080/api
-```
+O app Flutter foi movido para um **repositório separado**. Ele consome esta API
+via `--dart-define=API_BASE_URL=http://localhost:8080/api` (emulador Android:
+`http://10.0.2.2:8080/api`).
 
 ---
 
